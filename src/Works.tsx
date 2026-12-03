@@ -8,6 +8,7 @@ import GamesTab from './GamesTab.tsx';
 
 const MapsTab = lazy(() => import('./MapsTab.tsx'))
 const PeopleMapTab = lazy(() => import('./PeopleMapTab.tsx'))
+const ReaderTab = lazy(() => import('./reader/ReaderTab.tsx'))
 
 // Maps will include map tiles, routing, scrubbing, jumping to locations, travel pins, flights, etc.
 // Micro-frontends should showcase module federated widgets like a calculator, Sankey diagram maker, and others
@@ -15,7 +16,7 @@ const PeopleMapTab = lazy(() => import('./PeopleMapTab.tsx'))
 // After I finish the WebRTC games I can showcase some learnings there too. 
 
 /** Each tab has its own URL: /#/works/<slug>. */
-const TAB_SLUGS = ['itinerary-builder', 'people-groups-map', 'micro-frontends', 'aws', 'games'] as const
+const TAB_SLUGS = ['itinerary-builder', 'people-groups-map', 'micro-frontends', 'aws', 'games', 'chinese-reader'] as const
 type TabSlug = typeof TAB_SLUGS[number]
 
 export default function Works() {
@@ -71,6 +72,9 @@ export default function Works() {
                     <Tabs.Tab value="games" ref={setControlRef('games')} className={classes.tab}>
                         {t('works.games')}
                     </Tabs.Tab>
+                    <Tabs.Tab value="chinese-reader" ref={setControlRef('chinese-reader')} className={classes.tab}>
+                        {t('works.reader')}
+                    </Tabs.Tab>
 
                     <FloatingIndicator
                         target={value ? controlsRefs[value] : null}
@@ -92,6 +96,11 @@ export default function Works() {
                 <Tabs.Panel value="micro-frontends">{t('works.mfeBlurb')}</Tabs.Panel>
                 <Tabs.Panel value="aws">{t('works.awsBlurb')}</Tabs.Panel>
                 <Tabs.Panel value="games"><GamesTab /></Tabs.Panel>
+                <Tabs.Panel value="chinese-reader">
+                    <Suspense fallback={null}>
+                        <ReaderTab />
+                    </Suspense>
+                </Tabs.Panel>
             </Tabs>
         </Stack>
         </>

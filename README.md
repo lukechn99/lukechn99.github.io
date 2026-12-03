@@ -48,6 +48,18 @@ curl -L -o scripts/peoples/ne_admin1.geojson \
 npm run build:peoples
 ```
 
+## Chinese Reader
+
+The **Chinese Reader** tab (`/#/works/chinese-reader`) turns a Chinese article link, or pasted text, into tappable text: tap a character to see the word's pinyin and English in a popup anchored to it (tap the highlighted word again for just that character). Links also work as `/#/works/chinese-reader?url=<article link>`, e.g. from an iOS share-sheet shortcut.
+
+- `src/reader/` — the tab, article extraction (Mozilla Readability) and dictionary lookup. Words come from the browser's `Intl.Segmenter`, falling back to the longest dictionary match.
+- `public/zh-reader/cedict.tsv` — CC-CEDICT (CC BY-SA 4.0), built by `scripts/zh-reader/build-dict.py` from the `cedict-json` npm package:
+  ```bash
+  npm pack cedict-json && tar xzf cedict-json-*.tgz
+  python3 scripts/zh-reader/build-dict.py package/cedict.json public/zh-reader/cedict.tsv
+  ```
+- `workers/zh-reader-proxy/` — Cloudflare Worker that fetches article pages (browsers can't fetch other sites directly). It only answers requests from this site, so on `npm run dev` use Paste text. Deploy it, then put its URL in `.env.local` as `VITE_ZH_READER_PROXY=https://zh-reader-proxy.<your-subdomain>.workers.dev` (or edit the fallback in `src/reader/article.ts`).
+
 ## Todo
 
 ### Itinerary Planner
