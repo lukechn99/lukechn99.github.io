@@ -1,9 +1,27 @@
-"""Convert cedict-json into a compact TSV for the reader: word \t readings
+"""Convert CC-CEDICT (MDBG's cedict_ts.u8, its .zip, or the cedict-json package's cedict.json) into a compact TSV for the reader: word \t readings
 Each reading: pinyin|def1; def2   readings joined by \x1e (record separator)."""
 import json, re, sys, gzip
 
 src, out = sys.argv[1], sys.argv[2]
-data = json.load(open(src, encoding="utf-8"))
+def load(path):
+    """Entries as dicts with traditional, simplified, pinyin, english."""
+    if path.endswith(".json"):
+        return json.load(open(path, encoding="utf-8"))
+    if path.endswith(".zip"):
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            text = z.read(next(n for n in z.namelist() if n.endswith(".u8"))).decode("utf-8")
+    else:
+        text = open(path, encoding="utf-8").read()
+    out = []
+    for line in text.splitlines():
+        m = re.match(r"(\S+) (\S+) \[([^\]]*)\] /(.*)/\s*$", line)
+        if m:
+            out.append({"traditional": m.group(1), "simplified": m.group(2), "pinyin": m.group(3),
+                        "english": [d for d in m.group(4).split("/") if d]})
+    return out
+
+data = load(src)
 
 TONES = {"a": "āáǎàa", "e": "ēéěèe", "i": "īíǐìi", "o": "ōóǒòo", "u": "ūúǔùu", "ü": "ǖǘǚǜü"}
 
