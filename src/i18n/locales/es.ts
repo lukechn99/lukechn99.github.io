@@ -45,7 +45,7 @@ const es: Resources = {
         dictionaryError: 'No se pudo cargar el diccionario. Intenta recargar la página.',
         fetchError: 'No se pudo cargar el artículo',
         emptyTitle: 'Lee artículos en chino tocando para traducir',
-        emptyBody: 'Pega un enlace o un texto y toca cualquier carácter para ver el pinyin y la traducción al inglés. Vuelve a tocar la palabra resaltada para consultar un solo carácter.',
+        emptyBody: 'Pega un enlace o un texto y toca cualquier palabra para ver su pinyin y su traducción al inglés. La ventana también separa la palabra en sus caracteres.',
         noEntry: 'Sin entrada en el diccionario.',
         moreOnMdbg: 'Más en MDBG',
         close: 'Cerrar',

@@ -32,24 +32,29 @@
     margin: 0 0 1rem;
 }
 
-.han {
+.word {
     cursor: pointer;
-    border-radius: 3px;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 @media (hover: hover) {
-    .han:hover {
+    .word:hover {
         background: var(--mantine-color-gray-2);
     }
-    :global([data-mantine-color-scheme="dark"]) .han:hover {
+    :global([data-mantine-color-scheme="dark"]) .word:hover {
         background: var(--mantine-color-dark-4);
     }
 }
 
-.han.selected,
-.han.selected:hover {
+.selected,
+.word.selected:hover {
     background: var(--mantine-color-yellow-3);
     color: var(--mantine-color-black);
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .popup {
