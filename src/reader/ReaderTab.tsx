@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent, ReactNode, RefObject } from 'react'
-import { ActionIcon, Alert, Anchor, Button, Group, Loader, Paper, SegmentedControl, Stack, Text, TextInput, Textarea, Title } from '@mantine/core'
+import { ActionIcon, Alert, Anchor, Autocomplete, Button, Group, Loader, Paper, SegmentedControl, Stack, Text, Textarea, Title } from '@mantine/core'
 import { IconX } from '@tabler/icons-react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -9,8 +9,14 @@ import { blocksFromText, fetchArticle } from './article.ts'
 import type { Article, Block } from './article.ts'
 import { MAX_WORD_LENGTH, loadDictionary, lookup } from './dict.ts'
 import type { Entry } from './dict.ts'
+import { addRecent, loadRecent } from './recent.ts'
+import type { RecentLink } from './recent.ts'
 
 const HAN = /\p{Script=Han}/u
+
+function hostOf(url: string): string {
+    try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url }
+}
 const SEGMENTER = typeof Intl !== 'undefined' && 'Segmenter' in Intl
     ? new Intl.Segmenter('zh', { granularity: 'word' })
     : null
@@ -201,6 +207,7 @@ export default function ReaderTab() {
     const [pasted, setPasted] = useState('')
     const [article, setArticle] = useState<Article | null>(null)
     const [loading, setLoading] = useState(false)
+    const [recent, setRecent] = useState<RecentLink[]>(loadRecent)
     const [error, setError] = useState<string | null>(null)
 
     const [dict, setDict] = useState<Map<string, string> | null>(null)
@@ -226,7 +233,10 @@ export default function ReaderTab() {
         setError(null)
         setSelection(null)
         fetchArticle(urlParam, ctrl.signal)
-            .then(a => setArticle(a))
+            .then(a => {
+                setArticle(a)
+                setRecent(list => addRecent(list, { url: urlParam, title: a.title }))
+            })
             .catch((e: unknown) => { if (!ctrl.signal.aborted) setError(e instanceof Error ? e.message : String(e)) })
             .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
         return () => ctrl.abort()
@@ -239,8 +249,10 @@ export default function ReaderTab() {
 
     const units = useMemo(() => blocks.map(block => toUnits(block, dict)), [blocks, dict])
 
-    const submitLink = () => {
-        const trimmed = url.trim()
+    const recentTitle = (value: string) => recent.find(r => r.url === value)?.title
+    const submitLink = () => openLink(url)
+    const openLink = (value: string) => {
+        const trimmed = value.trim()
         if (!trimmed) return
         const full = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`
         if (full === urlParam) {
@@ -331,15 +343,30 @@ export default function ReaderTab() {
                     data={[{ value: 'link', label: t('reader.modeLink') }, { value: 'paste', label: t('reader.modePaste') }]}
                 />
                 {mode === 'link' ? (
-                    <form onSubmit={e => { e.preventDefault(); submitLink() }}>
-                        <Group gap="xs" wrap="nowrap">
-                            <TextInput
+                    <form onSubmit={e => { e.preventDefault(); submitLink() }} style={{ width: '100%', maxWidth: 'none' }}>
+                        <Group gap="xs" wrap="nowrap" w="100%">
+                            <Autocomplete
                                 style={{ flex: 1 }}
-                                type="text" inputMode="url" autoCapitalize="off" autoCorrect="off"
+                                inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
                                 placeholder={t('reader.urlPlaceholder')}
                                 value={url}
-                                onChange={e => setUrl(e.currentTarget.value)}
+                                onChange={setUrl}
                                 aria-label={t('reader.urlLabel')}
+                                data={recent.map(r => r.url)}
+                                // Show every recent link when the box is empty or still holds a link from the list.
+                                filter={({ options, search }) => {
+                                    const q = search.trim().toLowerCase()
+                                    if (!q || recent.some(r => r.url.toLowerCase() === q)) return options
+                                    return options.filter(o => 'value' in o && (o.value.toLowerCase().includes(q) || (recentTitle(o.value) ?? '').toLowerCase().includes(q)))
+                                }}
+                                renderOption={({ option }) => (
+                                    <Stack gap={0} style={{ minWidth: 0, width: '100%', overflow: 'hidden' }}>
+                                        <Text size="sm" lang="zh" truncate="end">{recentTitle(option.value) ?? option.value}</Text>
+                                        <Text size="xs" c="dimmed" truncate="end">{hostOf(option.value)}</Text>
+                                    </Stack>
+                                )}
+                                onOptionSubmit={value => { setUrl(value); openLink(value) }}
+                                comboboxProps={{ withinPortal: true, zIndex: 1300 }}
                             />
                             <Button type="submit" loading={loading}>{t('reader.read')}</Button>
                         </Group>
