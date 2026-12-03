@@ -43,7 +43,7 @@ const en = {
         dictionaryError: 'The dictionary could not be loaded. Try reloading the page.',
         fetchError: 'Could not load that article',
         emptyTitle: 'Read Chinese articles with tap-to-translate',
-        emptyBody: 'Paste a link or some text, then tap any character to see the word’s pinyin and English. Tap the highlighted word again to look up a single character.',
+        emptyBody: 'Paste a link or some text, then tap any word to see its pinyin and English. The popup also breaks the word into its characters.',
         noEntry: 'No dictionary entry.',
         moreOnMdbg: 'More on MDBG',
         close: 'Close',

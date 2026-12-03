@@ -58,12 +58,3 @@ export function lookup(dict: Map<string, string>, word: string): Entry | null {
         }),
     }
 }
-
-/** Length of the longest dictionary word starting at chars[start] (at least 1). */
-export function longestMatch(dict: Map<string, string>, chars: string[], start: number): number {
-    const max = Math.min(MAX_WORD_LENGTH, chars.length - start)
-    for (let n = max; n > 1; n--) {
-        if (dict.has(chars.slice(start, start + n).join(''))) return n
-    }
-    return 1
-}

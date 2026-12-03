@@ -45,7 +45,7 @@ const zh: Resources = {
         dictionaryError: '词典加载失败，请刷新页面重试。',
         fetchError: '无法加载该文章',
         emptyTitle: '阅读中文文章，点字即查',
-        emptyBody: '粘贴链接或文本，然后点击任意汉字查看词语的拼音和英文释义。再次点击已选中的词可查单个汉字。',
+        emptyBody: '粘贴链接或文本，然后点击任意词语查看拼音和英文释义。弹窗中还会把词拆成单个汉字。',
         noEntry: '词典中无此词条。',
         moreOnMdbg: '在 MDBG 查看更多',
         close: '关闭',

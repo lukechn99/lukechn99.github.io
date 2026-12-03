@@ -45,7 +45,7 @@ const vi: Resources = {
         dictionaryError: 'Không tải được từ điển. Hãy thử tải lại trang.',
         fetchError: 'Không tải được bài viết',
         emptyTitle: 'Đọc báo tiếng Trung, chạm để tra từ',
-        emptyBody: 'Dán liên kết hoặc văn bản, rồi chạm vào bất kỳ chữ nào để xem pinyin và nghĩa tiếng Anh. Chạm lại vào từ đang chọn để tra từng chữ.',
+        emptyBody: 'Dán liên kết hoặc văn bản, rồi chạm vào bất kỳ từ nào để xem pinyin và nghĩa tiếng Anh. Cửa sổ tra cứu cũng tách từ thành từng chữ.',
         noEntry: 'Không có trong từ điển.',
         moreOnMdbg: 'Xem thêm trên MDBG',
         close: 'Đóng',
