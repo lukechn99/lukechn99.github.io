@@ -58,7 +58,7 @@ The **Chinese Reader** tab (`/#/works/chinese-reader`) turns a Chinese article l
   npm pack cedict-json && tar xzf cedict-json-*.tgz
   python3 scripts/zh-reader/build-dict.py package/cedict.json public/zh-reader/cedict.tsv
   ```
-- `workers/zh-reader-proxy/` — Cloudflare Worker that fetches article pages (browsers can't fetch other sites directly). It only answers requests from this site and `localhost:5173`. Deploy it, then put its URL in `.env.local` as `VITE_ZH_READER_PROXY=https://zh-reader-proxy.<your-subdomain>.workers.dev` (or edit the fallback in `src/reader/article.ts`).
+- `workers/zh-reader-proxy/` — Cloudflare Worker that fetches article pages (browsers can't fetch other sites directly). It only answers requests from this site, so on `npm run dev` use Paste text. Deploy it, then put its URL in `.env.local` as `VITE_ZH_READER_PROXY=https://zh-reader-proxy.<your-subdomain>.workers.dev` (or edit the fallback in `src/reader/article.ts`).
 
 ## Todo
 

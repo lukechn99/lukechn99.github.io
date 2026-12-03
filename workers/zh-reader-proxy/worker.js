@@ -7,11 +7,7 @@
  * headers for the allowed origins only, so other sites can't use it as an open proxy.
  */
 
-const ALLOWED_ORIGINS = [
-  'https://lukechn99.github.io',
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-]
+const ALLOWED_ORIGINS = ['https://lukechn99.github.io']
 const MAX_BYTES = 5 * 1024 * 1024
 const TIMEOUT_MS = 15000
 
